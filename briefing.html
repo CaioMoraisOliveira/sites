@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing · Caio Morais</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#fbfaf7;--card:#fff;--ink:#14161c;--muted:#5d6270;--line:#e7e4dc;--brand:#0f766e;--wa:#16a34a;--soft:#eef6f4}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif}
+  .wrap{max-width:680px;margin:0 auto;padding:32px 16px 64px}
+  a.voltar{color:var(--muted);text-decoration:none;font-size:14px}
+  h1{font-size:30px;letter-spacing:-.02em;margin:14px 0 6px}
+  .sub{color:var(--muted);margin:0 0 28px}
+  fieldset{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:20px;margin:0 0 18px}
+  legend{font-weight:800;padding:0 6px;color:var(--brand)}
+  label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+  label:first-of-type{margin-top:4px}
+  label small{font-weight:400;color:var(--muted)}
+  input,textarea,select{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
+  textarea{min-height:90px;resize:vertical}
+  .opts{display:flex;flex-wrap:wrap;gap:8px}
+  .opts label{display:flex;align-items:center;gap:8px;margin:0;font-weight:500;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;cursor:pointer;background:#fff}
+  .opts input{width:auto;accent-color:var(--brand)}
+  button{width:100%;padding:16px;border:0;border-radius:12px;background:var(--wa);color:#fff;font:700 17px "Plus Jakarta Sans",sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(22,163,74,.25)}
+  .aviso{color:var(--muted);font-size:13px;text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="voltar" href="index.html">← voltar</a>
+  <h1>Briefing da sua página</h1>
+  <p class="sub">5 minutos. No fim, as respostas vão direto para o meu WhatsApp e eu te respondo com o rascunho e o prazo.</p>
+
+  <form id="f">
+    <fieldset>
+      <legend>Você e o negócio</legend>
+      <label>Seu nome</label><input name="Nome" required>
+      <label>Nome do negócio</label><input name="Negócio" required>
+      <label>Cidade / região que atende</label><input name="Cidade">
+      <label>O que você vende? <small>(serviço ou produto principal)</small></label><textarea name="O que vende" required></textarea>
+      <label>Quem é o seu cliente ideal?</label><textarea name="Cliente ideal" placeholder="Ex.: mulheres 25–45 anos da região que querem…"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>O que você precisa</legend>
+      <label>Pacote</label>
+      <div class="opts">
+        <label><input type="radio" name="Pacote" value="Página de Captura" checked> Página de Captura</label>
+        <label><input type="radio" name="Pacote" value="Página + Anúncio"> Página + Anúncio</label>
+        <label><input type="radio" name="Pacote" value="Site Completo"> Site Completo</label>
+        <label><input type="radio" name="Pacote" value="Site com Agenda"> Site com Agenda</label>
+        <label><input type="radio" name="Pacote" value="Não sei ainda"> Não sei ainda</label>
+      </div>
+      <label>Qual ação a pessoa deve fazer na página?</label>
+      <div class="opts">
+        <label><input type="checkbox" name="Ação" value="Chamar no WhatsApp" checked> Chamar no WhatsApp</label>
+        <label><input type="checkbox" name="Ação" value="Preencher formulário"> Preencher formulário</label>
+        <label><input type="checkbox" name="Ação" value="Comprar online"> Comprar online</label>
+        <label><input type="checkbox" name="Ação" value="Agendar"> Agendar</label>
+      </div>
+      <label>Por que escolher você e não o concorrente?</label><textarea name="Diferenciais"></textarea>
+      <label>Oferta ou promoção para destacar <small>(se tiver)</small></label><input name="Oferta">
+    </fieldset>
+
+    <fieldset>
+      <legend>Agenda <small style="font-weight:400;color:var(--muted)">(só se for Site com Agenda)</small></legend>
+      <label>Serviços, duração e preço <small>(um por linha)</small></label><textarea name="Serviços" placeholder="Ex.: Limpeza de pele, 1h20, R$ 150"></textarea>
+      <label>Dias e horários de atendimento</label><input name="Horários" placeholder="Ex.: seg a sex 9h–19h, sáb 8h–13h">
+      <label>Intervalo entre clientes</label><input name="Intervalo" placeholder="Ex.: 15 min">
+      <label>Antecedência mínima para marcar e para cancelar</label><input name="Antecedência" placeholder="Ex.: marcar com 2h, cancelar com 24h">
+      <label>Cobra sinal para reservar?</label><input name="Sinal" placeholder="Ex.: não / R$ 30 por Pix">
+      <label>E-mail do Google Agenda que vai receber os horários</label><input name="E-mail da agenda" type="email">
+    </fieldset>
+
+    <fieldset>
+      <legend>Visual</legend>
+      <label>Já tem logo?</label>
+      <div class="opts">
+        <label><input type="radio" name="Logo" value="Sim" checked> Sim</label>
+        <label><input type="radio" name="Logo" value="Não"> Não</label>
+      </div>
+      <label>Cores da marca</label><input name="Cores" placeholder="Ex.: verde e branco">
+      <label>Tem fotos próprias? <small>(do local, equipe, produtos)</small></label>
+      <div class="opts">
+        <label><input type="radio" name="Fotos" value="Sim" checked> Sim</label>
+        <label><input type="radio" name="Fotos" value="Não, usar banco de imagens"> Não</label>
+      </div>
+      <label>2 ou 3 sites que você gosta <small>(links)</small></label><textarea name="Referências"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Técnico</legend>
+      <label>Já tem domínio? <small>(ex.: seunegocio.com.br)</small></label><input name="Domínio" placeholder="Deixe vazio se não tiver">
+      <label>Número de WhatsApp que vai receber os contatos</label><input name="WhatsApp do negócio" inputmode="tel" required>
+      <label>Instagram</label><input name="Instagram" placeholder="@">
+      <label>Já anuncia na Meta?</label>
+      <div class="opts">
+        <label><input type="radio" name="Já anuncia" value="Sim" > Sim</label>
+        <label><input type="radio" name="Já anuncia" value="Não" checked> Não</label>
+      </div>
+      <label>Razão social e CNPJ <small>(ou CPF/MEI; vai no rodapé e na política de privacidade, exigência da LGPD)</small></label><input name="Razão social e CNPJ">
+      <label>Endereço que pode aparecer no site</label><input name="Endereço">
+      <label>E-mail para assuntos de privacidade</label><input name="E-mail de privacidade" type="email" placeholder="Pode ser o mesmo de contato">
+      <label>Prazo ideal</label><input name="Prazo" placeholder="Ex.: até dia 15">
+      <label>Algo mais?</label><textarea name="Observações"></textarea>
+    </fieldset>
+
+    <button type="submit">Enviar pelo WhatsApp</button>
+    <p class="aviso">Logo, fotos e arquivos você me manda direto na conversa depois. Ao enviar, você concorda com a <a href="privacidade.html">Política de Privacidade</a>: uso esses dados só para fazer o seu orçamento e o seu site.</p>
+  </form>
+</div>
+
+<script>
+  // Mesmo número do index.html. Número do Caio (03/12).
+  const WHATS = '5562981015086';
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const dados = new FormData(e.target), linhas = {};
+    for (const [k, v] of dados) if (String(v).trim()) linhas[k] = linhas[k] ? linhas[k] + ', ' + v : v;
+    const texto = '*Briefing de página*\n\n' + Object.entries(linhas).map(([k, v]) => `*${k}:* ${v}`).join('\n');
+    window.open('https://wa.me/' + WHATS + '?text=' + encodeURIComponent(texto), '_blank');
+  });
+</script>
+</body>
+</html>
