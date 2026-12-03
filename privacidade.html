@@ -5,61 +5,106 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Política de Privacidade · Caio Morais</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#06070b">
 <style>
-  body{margin:0;background:#fff;color:#1b1d22;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
-  main{max-width:760px;margin:0 auto;padding:40px 16px 64px}
-  h1{font-size:30px;line-height:1.2;margin:0 0 6px}
-  h2{font-size:20px;margin:32px 0 8px}
-  .data{color:#5d6270;margin:0 0 24px}
-  a{color:#0f5f58}
-  ul{padding-left:22px}
+  :root{--bg:#06070b;--bg2:#0a0c12;--surface:rgba(255,255,255,.035);--surface2:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--ink:#eef1f7;--muted:#8d95a8;--dim:#5b6274;--a1:#5eead4;--a2:#818cf8;--a3:#c4b5fd;--grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3))}
+  html{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  ::selection{background:rgba(129,140,248,.35)}
+  h1,h2,legend{font-family:"Space Grotesk",Inter,sans-serif}
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .bg .grid{position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:radial-gradient(ellipse 70% 45% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 45% at 50% 0%,#000 30%,transparent 75%)}
+  .bg .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.4;animation:flutua 22s ease-in-out infinite alternate}
+  .bg .o1{width:520px;height:520px;background:#1e3a8a;top:-200px;left:-160px}
+  .bg .o2{width:440px;height:440px;background:#0f766e;top:-160px;right:-160px;animation-delay:-8s}
+  @keyframes flutua{50%{transform:translate(60px,40px) scale(1.08)}100%{transform:translate(-40px,80px) scale(.95)}}
+  .rot{font:12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--a1);margin:28px 0 12px;display:flex;align-items:center;gap:12px}
+  .rot::before{content:"";width:28px;height:1px;background:var(--a1)}
+  a.voltar,main > p:first-child a{font:13px "JetBrains Mono",monospace;color:var(--muted);text-decoration:none;transition:color .2s}
+  a.voltar:hover,main > p:first-child a:hover{color:var(--a1)}
+  .rv{opacity:0;transform:translateY(20px);filter:blur(5px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1),filter .8s}
+  .rv.in{opacity:1;transform:none;filter:none}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
+
+  main{max-width:760px;margin:0 auto;padding:40px 20px 80px}
+  h1{font-size:clamp(32px,5vw,44px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px;font-weight:600}
+  h2{font-size:19px;margin:0 0 10px;font-weight:600;display:flex;gap:12px;align-items:baseline}
+  .data{font:12px "JetBrains Mono",monospace;color:var(--dim);margin:0 0 32px}
+  main > p,main li{color:#b7bdcc}
+  section.b{border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:22px 24px;margin:14px 0}
+  a{color:var(--a1)}
+  strong{color:var(--ink);font-weight:600}
+  ul{padding-left:20px;margin:0}
+  li{margin:6px 0}
+  li::marker{color:var(--a2)}
+  section.b p{margin:0 0 8px;color:#b7bdcc}
+  section.b p:last-child{margin:0}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div></div>
 <main>
 <p><a href="./">← Voltar ao site</a></p>
-<h1>Política de Privacidade</h1>
-<p class="data">Última atualização: 03/12/2026</p>
+<p class="rot rv">LGPD</p>
+<h1 class="rv">Política de Privacidade</h1>
+<p class="data rv">Última atualização: 03/12/2026</p>
 
-<p>Esta política explica como <strong>Caio Morais Oliveira</strong>, profissional autônomo que cria sites e páginas (Goiás, atendimento em todo o Brasil), trata os dados pessoais de quem visita este site ou entra em contato, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+<p class="rv">Esta política explica como <strong>Caio Morais Oliveira</strong>, profissional autônomo que cria sites e páginas (Goiás, atendimento em todo o Brasil), trata os dados pessoais de quem visita este site ou entra em contato, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
 
-<h2>1. Quais dados coletamos</h2>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">01</span>Quais dados coletamos</h2>
 <ul>
   <li><strong>Dados que você me envia:</strong> nome, WhatsApp e a mensagem que você escrever quando me chama no WhatsApp.</li>
   <li><strong>Briefing:</strong> as informações sobre o seu negócio que você preenche no formulário de briefing (nome do negócio, serviços, contato, domínio, Instagram, dados para o rodapé e a política de privacidade do seu site). O formulário <strong>não guarda nada neste site</strong>: ao clicar em enviar, ele só monta uma mensagem e abre o seu WhatsApp para você mandar.</li>
   <li><strong>Dados técnicos:</strong> endereço IP e tipo de navegador, registrados automaticamente pela hospedagem e pelo serviço de fontes (Google Fonts) para o site carregar.</li>
 </ul>
 <p>Este site não usa Pixel, Google Analytics nem cookies de rastreamento.</p>
-
-<h2>2. Para que uso</h2>
+</section>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">02</span>Para que uso</h2>
 <ul>
   <li>Responder o seu contato, fazer o orçamento e, se fecharmos, produzir o seu site (base legal: procedimentos preliminares e execução de contrato, art. 7º, V).</li>
   <li>Cumprir obrigações legais e fiscais (base legal: art. 7º, II).</li>
 </ul>
 <p>Não vendo nem alugo os seus dados.</p>
-
-<h2>3. Com quem compartilho</h2>
+</section>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">03</span>Com quem compartilho</h2>
 <ul>
   <li>WhatsApp (Meta), para conversar com você;</li>
   <li>empresa de hospedagem do site (GitHub) e Google Fonts, só os dados técnicos;</li>
   <li>autoridades, quando a lei exigir.</li>
 </ul>
 <p>Alguns desses serviços podem guardar dados fora do Brasil, seguindo as garantias previstas na LGPD.</p>
-
-<h2>4. Por quanto tempo guardo</h2>
+</section>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">04</span>Por quanto tempo guardo</h2>
 <p>Pelo tempo necessário para te atender e cumprir obrigações legais. Contatos que não viraram projeto são apagados em até 12 meses. Você pode pedir a exclusão antes disso (item 5).</p>
-
-<h2>5. Seus direitos</h2>
+</section>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">05</span>Seus direitos</h2>
 <p>Você pode, a qualquer momento e de graça: confirmar se trato seus dados, acessar, corrigir, pedir a exclusão ou a portabilidade e saber com quem compartilho. Para isso, escreva para <a href="mailto:caio.morais09@gmail.com">caio.morais09@gmail.com</a>. Respondo em até 15 dias. Você também pode reclamar na Autoridade Nacional de Proteção de Dados (ANPD).</p>
-
-<h2>6. Segurança</h2>
+</section>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">06</span>Segurança</h2>
 <p>O site usa conexão segura (https) e só eu tenho acesso às conversas e briefings.</p>
-
-<h2>7. Responsável e contato</h2>
+</section>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">07</span>Responsável e contato</h2>
 <p>Responsável pelo tratamento dos dados: Caio Morais Oliveira · <a href="mailto:caio.morais09@gmail.com">caio.morais09@gmail.com</a>.</p>
-
-<h2>8. Mudanças</h2>
+</section>
+<section class="b rv">
+<h2><span style="font:12px JetBrains Mono,monospace;color:var(--a1)">08</span>Mudanças</h2>
 <p>Esta política pode ser atualizada. A data no topo mostra a última versão.</p>
+</section>
 </main>
+<script>
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+</script>
 </body>
 </html>
