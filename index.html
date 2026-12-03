@@ -5,120 +5,224 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caio Morais · Sites que trazem cliente</title>
 <meta name="description" content="Páginas e sites prontos em 5 dias, com botão de WhatsApp e Pixel da Meta, prontos para anunciar.">
+<meta name="theme-color" content="#06070b">
 <meta property="og:title" content="Caio Morais · Sites que trazem cliente">
 <meta property="og:description" content="Página pronta em 5 dias, com WhatsApp e Pixel da Meta, para você anunciar.">
 <meta property="og:image" content="img/acheibarato-desk.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#fbfaf7; --card:#ffffff; --ink:#14161c; --muted:#5d6270; --line:#e7e4dc;
-    --brand:#0f766e; --brand-ink:#ffffff; --accent:#f4b63f; --wa:#16a34a; --soft:#eef6f4;
+    --bg:#06070b; --bg2:#0a0c12; --surface:rgba(255,255,255,.035); --surface2:rgba(255,255,255,.06);
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --ink:#eef1f7; --muted:#8d95a8; --dim:#5b6274;
+    --a1:#5eead4; --a2:#818cf8; --a3:#c4b5fd;
+    --grad:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));
+    --wa:#22c55e;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   a{color:inherit}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-  header{position:sticky;top:0;z-index:10;background:rgba(251,250,247,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .logo{font-weight:800;letter-spacing:-.02em}
-  .logo span{color:var(--brand)}
-  nav a{margin-left:22px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px}
+  ::selection{background:rgba(129,140,248,.35)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;position:relative}
+  h1,h2,h3,.logo,.num{font-family:"Space Grotesk",Inter,sans-serif}
+  .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+  /* ---------- fundo vivo ---------- */
+  .bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+  .bg .grid{position:absolute;inset:-2px;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;
+    mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 30%,transparent 75%)}
+  .bg .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.45;animation:flutua 22s ease-in-out infinite alternate}
+  .bg .o1{width:560px;height:560px;background:#1e3a8a;top:-180px;left:-120px}
+  .bg .o2{width:480px;height:480px;background:#0f766e;top:-120px;right:-140px;animation-delay:-7s}
+  .bg .o3{width:420px;height:420px;background:#5b21b6;top:55%;left:60%;opacity:.25;animation-delay:-13s}
+  @keyframes flutua{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.08)}100%{transform:translate(-40px,80px) scale(.95)}}
+  #luz{position:fixed;width:600px;height:600px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(129,140,248,.09),transparent 60%);transform:translate(-50%,-50%);left:-999px;top:-999px;transition:opacity .3s}
+
+  /* ---------- topo ---------- */
+  header{position:sticky;top:0;z-index:30;background:rgba(6,7,11,.6);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:18px;display:flex;align-items:center;gap:10px}
+  .logo i{width:9px;height:9px;border-radius:50%;background:var(--a1);box-shadow:0 0 14px var(--a1);animation:pulsa 2.4s ease-in-out infinite}
+  @keyframes pulsa{50%{opacity:.35;box-shadow:0 0 4px var(--a1)}}
+  nav a{margin-left:28px;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;transition:color .2s}
   nav a:hover{color:var(--ink)}
-  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
-  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 18px rgba(22,163,74,.25)}
-  .btn-wa:hover{filter:brightness(1.05)}
-  .btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
-  .btn svg{width:20px;height:20px}
 
-  .hero{padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .tag{display:inline-block;background:var(--soft);color:var(--brand);font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;margin-bottom:18px}
-  h1{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-.03em;margin:0 0 18px}
-  h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--accent) 62%)}
-  .lead{font-size:18px;color:var(--muted);margin:0 0 28px;max-width:520px}
+  /* ---------- botões ---------- */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s,background .25s;isolation:isolate}
+  .btn svg{width:19px;height:19px;flex:none}
+  .btn-wa{color:#05060a;background:var(--grad);background-size:200% 100%;box-shadow:0 0 0 1px rgba(255,255,255,.1) inset,0 10px 30px -8px rgba(129,140,248,.6);animation:desliza 6s linear infinite}
+  .btn-wa:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 16px 40px -8px rgba(94,234,212,.55)}
+  @keyframes desliza{to{background-position:200% 0}}
+  .btn-ghost{color:var(--ink);background:var(--surface);border:1px solid var(--line2)}
+  .btn-ghost:hover{border-color:rgba(129,140,248,.6);background:var(--surface2);transform:translateY(-2px)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:96px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--a1);padding:7px 14px;border-radius:99px;border:1px solid rgba(94,234,212,.25);background:rgba(94,234,212,.06);margin-bottom:26px}
+  .tag b{width:6px;height:6px;border-radius:50%;background:var(--a1);box-shadow:0 0 10px var(--a1)}
+  h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;font-weight:700}
+  .gtext{background:var(--grad);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:desliza 8s linear infinite}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 34px;max-width:520px}
   .ctas{display:flex;gap:12px;flex-wrap:wrap}
-  .proof{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
-  .proof b{display:block;font-size:24px;letter-spacing:-.02em}
-  .proof small{color:var(--muted);font-size:13px}
-  .mock{position:relative;height:440px}
-  .mock .desk{position:absolute;inset:0 40px 60px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(20,22,28,.12);background:#fff}
-  .mock .cel{position:absolute;right:0;bottom:0;width:170px;height:340px;border-radius:24px;overflow:hidden;border:6px solid var(--ink);box-shadow:0 20px 40px rgba(20,22,28,.25);background:#fff}
-  .mock img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+  .proof{display:flex;gap:0;margin-top:44px;border:1px solid var(--line);border-radius:16px;background:var(--surface);backdrop-filter:blur(6px);width:fit-content;max-width:100%}
+  .proof div{padding:16px 24px;border-left:1px solid var(--line);white-space:nowrap;line-height:1.4}
+  .proof div:first-child{border-left:0}
+  .proof .num{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+  .proof small{color:var(--dim);font-size:12px}
 
-  section{padding:64px 0}
-  h2{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.02em;line-height:1.15;margin:0 0 10px}
-  .sub{color:var(--muted);margin:0 0 36px;max-width:620px}
+  .mock{position:relative;height:460px;perspective:1400px}
+  .mock .cena{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .mock .desk{position:absolute;inset:10px 50px 70px 0;border-radius:16px;overflow:hidden;border:1px solid var(--line2);background:#0d0f16;box-shadow:0 40px 80px -20px rgba(0,0,0,.8),0 0 0 1px rgba(129,140,248,.15),0 0 80px -20px rgba(129,140,248,.35)}
+  .mock .barra{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .mock .barra i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15)}
+  .mock .barra span{margin-left:10px;font-size:11px;color:var(--dim)}
+  .mock .desk img{width:100%;height:calc(100% - 30px)}
+  .mock .cel{position:absolute;right:0;bottom:0;width:178px;height:356px;border-radius:28px;overflow:hidden;border:7px solid #151823;background:#fff;box-shadow:0 30px 60px -10px rgba(0,0,0,.85),0 0 0 1px var(--line2),0 0 60px -10px rgba(94,234,212,.35);transform:translateZ(60px);animation:boia 7s ease-in-out infinite}
+  @keyframes boia{50%{translate:0 -12px}}
+  .mock img{object-fit:cover;object-position:top;display:block;width:100%;height:100%}
+  .mock .scan{position:absolute;left:0;right:50px;top:40px;height:2px;background:linear-gradient(90deg,transparent,var(--a1),transparent);box-shadow:0 0 18px var(--a1);opacity:.7;animation:scan 5s ease-in-out infinite}
+  @keyframes scan{0%{top:40px;opacity:0}10%{opacity:.8}90%{opacity:.8}100%{top:380px;opacity:0}}
+  .badge{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(13,15,22,.85);border:1px solid var(--line2);backdrop-filter:blur(10px);font-size:12px;color:var(--muted);box-shadow:0 20px 40px -10px rgba(0,0,0,.7);transform:translateZ(90px)}
+  .badge b{color:var(--ink);font-family:"Space Grotesk";font-size:15px}
+  .badge .ok{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(94,234,212,.14);color:var(--a1);font-size:12px}
+  .b1{left:-24px;top:58%;animation:boia 8s ease-in-out infinite -2s}
+  .b2{left:30%;top:-14px;animation:boia 9s ease-in-out infinite -4s}
 
-  .entrega{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  .item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-  .item .ic{width:40px;height:40px;border-radius:10px;background:var(--soft);display:grid;place-items:center;margin-bottom:12px;font-size:20px}
-  .item h3{font-size:16px;margin:0 0 6px}
-  .item p{margin:0;color:var(--muted);font-size:14px}
+  /* ---------- faixa de tecnologias ---------- */
+  .faixa{border-block:1px solid var(--line);background:rgba(255,255,255,.015);overflow:hidden;padding:18px 0;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+  .faixa .trilho{display:flex;gap:56px;width:max-content;animation:roda 38s linear infinite}
+  .faixa span{font-size:13px;color:var(--dim);letter-spacing:.06em;white-space:nowrap}
+  .faixa span::before{content:"◆";color:var(--a2);margin-right:14px;font-size:9px;vertical-align:2px}
+  @keyframes roda{to{transform:translateX(-50%)}}
 
-  .casos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .caso{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .caso .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line)}
-  .caso .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .4s}
-  .caso:hover .shot img{transform:scale(1.03)}
-  .caso .txt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-  .caso h3{margin:0;font-size:19px}
+  /* ---------- seções ---------- */
+  section{padding:104px 0}
+  .rot{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--a1);margin:0 0 14px;display:flex;align-items:center;gap:12px}
+  .rot::before{content:"";width:28px;height:1px;background:var(--a1)}
+  h2{font-size:clamp(30px,3.8vw,44px);letter-spacing:-.03em;line-height:1.08;margin:0 0 14px;font-weight:600}
+  .sub{color:var(--muted);margin:0 0 48px;max-width:600px;font-size:17px}
+
+  .card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .3s,transform .3s}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+    background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(129,140,248,.14),transparent 45%)}
+  .card:hover{border-color:var(--line2)}
+  .card:hover::before{opacity:1}
+
+  .entrega{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+  .entrega .card{grid-column:span 2;padding:26px}
+  .entrega .card:nth-child(4),.entrega .card:nth-child(5){grid-column:span 3}
+  .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(140deg,rgba(94,234,212,.16),rgba(129,140,248,.16));border:1px solid rgba(129,140,248,.25);color:var(--a1)}
+  .ic svg{width:20px;height:20px}
+  .entrega h3{font-size:17px;margin:0 0 6px;font-weight:600}
+  .entrega p{margin:0;color:var(--muted);font-size:14.5px}
+
+  .casos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .caso{display:flex;flex-direction:column}
+  .caso .shot{aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid var(--line);position:relative}
+  .caso .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,7,11,.75))}
+  .caso .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .caso:hover .shot img{transform:scale(1.05)}
+  .caso .txt{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .caso h3{margin:0;font-size:20px;font-weight:600}
   .caso p{margin:0;color:var(--muted);font-size:15px}
-  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-  .chip{font-size:12px;font-weight:700;background:var(--soft);color:var(--brand);padding:4px 10px;border-radius:99px}
-  .caso a.ver{margin-top:auto;padding-top:8px;font-weight:700;color:var(--brand);text-decoration:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:11px;letter-spacing:.04em;color:var(--a3);padding:4px 10px;border-radius:99px;border:1px solid rgba(196,181,253,.22);background:rgba(196,181,253,.06)}
+  .ver{margin-top:auto;padding-top:8px;font-weight:600;font-size:14px;color:var(--a1);text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+  .ver span{transition:transform .25s}
+  .ver:hover span{transform:translateX(4px)}
 
   .planos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-  .plano{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column}
-  .plano.dest{border:2px solid var(--brand);position:relative}
-  .plano.dest::before{content:"Mais pedido";position:absolute;top:-12px;left:24px;background:var(--brand);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
-  .plano h3{margin:0 0 4px;font-size:20px}
-  .plano .para{color:var(--muted);font-size:14px;margin:0 0 16px}
-  .preco{font-size:15px;color:var(--muted);margin-bottom:16px}
-  .preco b{font-size:30px;color:var(--ink);letter-spacing:-.02em}
-  .plano ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:15px}
-  .plano li::before{content:"✓";color:var(--brand);font-weight:800;margin-right:8px}
+  .plano{padding:30px;display:flex;flex-direction:column}
+  .plano.dest{border-color:transparent;background:linear-gradient(var(--bg2),var(--bg2)) padding-box,var(--grad) border-box;border:1px solid transparent;box-shadow:0 30px 80px -30px rgba(129,140,248,.5)}
+  .plano.dest .selo{position:absolute;top:18px;right:18px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#05060a;background:var(--grad);padding:4px 10px;border-radius:99px;font-weight:600}
+  .plano h3{margin:0 0 6px;font-size:21px;font-weight:600}
+  .plano .para{color:var(--muted);font-size:14px;margin:0 0 22px}
+  .preco{font-size:13px;color:var(--dim);margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+  .preco b{display:block;font-family:"Space Grotesk";font-size:36px;color:var(--ink);letter-spacing:-.03em;font-weight:600;margin-top:2px}
+  .plano ul{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px;font-size:14.5px;color:#c9cedb}
+  .plano li{display:flex;gap:10px}
+  .plano li::before{content:"";flex:none;width:16px;height:16px;margin-top:4px;border-radius:5px;background:rgba(94,234,212,.12) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.6L12 5.4' fill='none' stroke='%235eead4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
   .plano .btn{margin-top:auto;justify-content:center}
-  .nota{margin-top:20px;color:var(--muted);font-size:14px;text-align:center}
+  .agenda{margin-top:20px;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+  .agenda ul{margin:0}
+  .agenda .acoes{display:grid;gap:10px}
+  .nota{margin-top:24px;color:var(--dim);font-size:14px;text-align:center}
 
-  .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:p}
-  .passo{padding:20px;border-left:3px solid var(--brand);background:var(--card);border-radius:0 12px 12px 0}
-  .passo::before{counter-increment:p;content:"0" counter(p);font-weight:800;color:var(--brand);font-size:14px}
-  .passo h3{margin:4px 0 6px;font-size:16px}
-  .passo p{margin:0;color:var(--muted);font-size:14px}
+  .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+  .passos::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+  .passo{padding:0 4px}
+  .passo .n{position:relative;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--a1);background:var(--bg);border:1px solid rgba(94,234,212,.3);margin-bottom:20px;box-shadow:0 0 0 6px var(--bg)}
+  .passo.on .n{box-shadow:0 0 0 6px var(--bg),0 0 24px rgba(94,234,212,.35)}
+  .passo h3{margin:0 0 6px;font-size:18px;font-weight:600}
+  .passo p{margin:0;color:var(--muted);font-size:14.5px}
 
-  details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
-  summary{font-weight:700;cursor:pointer}
-  details p{color:var(--muted);margin:10px 0 0}
+  details{border-bottom:1px solid var(--line);padding:22px 4px}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{font-weight:500;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:17px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:"JetBrains Mono";color:var(--a1);font-size:20px;transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);margin:12px 0 0}
 
-  .final{background:var(--ink);color:#fff;border-radius:20px;padding:48px 32px;text-align:center}
-  .final h2{color:#fff}
-  .final p{color:#b9bcc6;margin:0 auto 26px;max-width:520px}
-  footer{padding:28px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+  .final{position:relative;border-radius:28px;padding:80px 32px;text-align:center;overflow:hidden;border:1px solid var(--line2);background:radial-gradient(ellipse at 50% 0%,rgba(129,140,248,.22),transparent 60%),radial-gradient(ellipse at 50% 120%,rgba(94,234,212,.15),transparent 60%),var(--bg2)}
+  .final::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:40px 40px;opacity:.4;mask-image:radial-gradient(ellipse at center,#000,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,#000,transparent 70%)}
+  .final > *{position:relative}
+  .final p{color:var(--muted);margin:0 auto 32px;max-width:520px;font-size:17px}
+  footer{padding:44px 0 56px;color:var(--dim);font-size:13px;text-align:center}
+  footer a{color:var(--muted)}
 
-  .wa-float{position:fixed;right:18px;bottom:18px;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:20}
+  .wa-float{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(34,197,94,.35);z-index:40;transition:transform .25s}
+  .wa-float:hover{transform:scale(1.07)}
+  .wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:onda 2.6s ease-out infinite}
+  @keyframes onda{to{transform:scale(1.6);opacity:0}}
   .wa-float svg{width:28px;height:28px}
 
-  @media (max-width:860px){
+  /* ---------- entrada ao rolar ---------- */
+  .rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s}
+  .rv.in{opacity:1;transform:none;filter:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+  @media (max-width:900px){
     nav{display:none}
-    .hero{grid-template-columns:1fr;padding-top:40px}
-    .mock{height:340px}
-    .entrega,.passos{grid-template-columns:1fr 1fr}
-    .casos,.planos{grid-template-columns:1fr}
+    .hero{grid-template-columns:1fr;padding-top:56px;gap:40px}
+    .mock{height:360px}
+    .b1{left:0}
+    .entrega{grid-template-columns:1fr 1fr}
+    .entrega .card,.entrega .card:nth-child(4),.entrega .card:nth-child(5){grid-column:span 1}
+    .entrega .card:nth-child(5){grid-column:span 2}
+    .passos{grid-template-columns:1fr 1fr;row-gap:36px}
+    .passos::before{display:none}
+    .casos,.planos,.agenda{grid-template-columns:1fr}
+    section{padding:80px 0}
   }
-  @media (max-width:520px){
-    .entrega,.passos{grid-template-columns:1fr}
-    .mock .cel{width:130px;height:260px}
+  @media (max-width:560px){
+    .entrega{grid-template-columns:1fr}
+    .entrega .card:nth-child(5){grid-column:span 1}
+    .passos{grid-template-columns:1fr}
+    .mock .cel{width:136px;height:272px}
+    .badge{display:none}
     .ctas .btn{width:100%;justify-content:center}
+    .proof{width:100%}
+    .proof div{padding:14px 12px;flex:1;white-space:normal}
+    .proof .num{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .rv{opacity:1;transform:none;filter:none}
   }
 </style>
 </head>
 <body>
 
+<div class="bg" aria-hidden="true"><div class="grid"></div><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div id="luz" aria-hidden="true"></div>
+
 <header>
   <div class="wrap">
-    <div class="logo">Caio Morais<span>.</span></div>
+    <div class="logo"><i></i>Caio Morais</div>
     <nav>
       <a href="#casos">Trabalhos</a>
       <a href="#planos">Pacotes</a>
@@ -131,61 +235,73 @@
 <main class="wrap">
   <div class="hero">
     <div>
-      <span class="tag">Sites e páginas para anunciar</span>
-      <h1>Sua página pronta em 5 dias, <em>trazendo cliente</em> no WhatsApp.</h1>
-      <p class="lead">Faço páginas que já nascem prontas para o anúncio: botão de WhatsApp, Pixel da Meta instalado, rápida no celular. Você só liga a campanha.</p>
-      <div class="ctas">
+      <span class="tag mono rv"><b></b>Sites e páginas para anunciar</span>
+      <h1 class="rv d1">Sua página pronta em 5 dias, <span class="gtext">trazendo cliente</span> no WhatsApp.</h1>
+      <p class="lead rv d2">Faço páginas que já nascem prontas para o anúncio: botão de WhatsApp, Pixel da Meta instalado, rápida no celular. Você só liga a campanha.</p>
+      <div class="ctas rv d3">
         <a class="btn btn-wa js-wa" data-msg="Oi Caio! Vi seu site e quero um orçamento de página."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>Pedir orçamento</a>
         <a class="btn btn-ghost" href="#casos">Ver trabalhos</a>
       </div>
-      <div class="proof">
-        <div><b>5 dias</b><small>do briefing ao ar</small></div>
-        <div><b>R$ 2,81</b><small>por lead num caso real</small></div>
-        <div><b>Preço fechado</b><small>sem surpresa no fim</small></div>
+      <div class="proof rv d4">
+        <div><span class="num" data-conta="5" data-suf=" dias">5 dias</span><small>do briefing ao ar</small></div>
+        <div><span class="num" data-conta="2.81" data-pre="R$ " data-dec="2">R$ 2,81</span><small>por lead num caso real</small></div>
+        <div><span class="num">Preço fechado</span><small>sem surpresa no fim</small></div>
       </div>
     </div>
-    <div class="mock" aria-hidden="true">
-      <div class="desk"><img src="img/acheibarato-desk.jpg" alt=""></div>
-      <div class="cel"><img src="img/acheibarato-cel.jpg" alt=""></div>
+    <div class="mock rv d2" aria-hidden="true">
+      <div class="cena" id="cena">
+        <div class="desk"><div class="barra"><i></i><i></i><i></i><span class="mono">acheibaratobr.com.br</span></div><img src="img/acheibarato-desk.jpg" alt=""></div>
+        <div class="scan"></div>
+        <div class="cel"><img src="img/acheibarato-cel.jpg" alt=""></div>
+        <div class="badge b1"><span class="ok">✓</span><div><b>Pixel ativo</b><br>eventos medidos</div></div>
+        <div class="badge b2"><span class="ok">↗</span><div><b>R$ 2,81</b> por lead</div></div>
+      </div>
     </div>
   </div>
 </main>
 
+<div class="faixa mono" aria-hidden="true"><div class="trilho">
+  <span>LANDING PAGES</span><span>PIXEL DA META</span><span>WHATSAPP</span><span>GOOGLE ANALYTICS</span><span>LGPD</span><span>SEO</span><span>DOMÍNIO + HTTPS</span><span>MOBILE FIRST</span><span>AGENDA ONLINE</span>
+  <span>LANDING PAGES</span><span>PIXEL DA META</span><span>WHATSAPP</span><span>GOOGLE ANALYTICS</span><span>LGPD</span><span>SEO</span><span>DOMÍNIO + HTTPS</span><span>MOBILE FIRST</span><span>AGENDA ONLINE</span>
+</div></div>
+
 <section>
   <div class="wrap">
-    <h2>O que vem em toda página</h2>
-    <p class="sub">Não é só bonito. Cada página sai pronta para receber tráfego pago e transformar visita em conversa.</p>
+    <p class="rot mono rv">Entrega</p>
+    <h2 class="rv d1">O que vem em toda página</h2>
+    <p class="sub rv d2">Não é só bonito. Cada página sai pronta para receber tráfego pago e transformar visita em conversa.</p>
     <div class="entrega">
-      <div class="item"><div class="ic">💬</div><h3>Botão de WhatsApp</h3><p>Com mensagem pronta, para o cliente chamar em um toque.</p></div>
-      <div class="item"><div class="ic">📈</div><h3>Pixel da Meta</h3><p>Instalado e testado. Seu anúncio aprende quem converte.</p></div>
-      <div class="item"><div class="ic">📱</div><h3>Feita para celular</h3><p>A maioria das visitas vem do celular. Carrega rápido.</p></div>
-      <div class="item"><div class="ic">🔒</div><h3>Domínio e https</h3><p>Configuro seu .com.br com cadeado de segurança.</p></div>
-      <div class="item"><div class="ic">⚖️</div><h3>Dentro da LGPD</h3><p>Política de privacidade, termos e aviso de cookies. O Pixel só liga depois do aceite.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg></div><h3>Botão de WhatsApp</h3><p>Com mensagem pronta, para o cliente chamar em um toque.</p></div>
+      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><h3>Pixel da Meta</h3><p>Instalado e testado. Seu anúncio aprende quem converte.</p></div>
+      <div class="card rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>Feita para celular</h3><p>A maioria das visitas vem do celular. Carrega rápido.</p></div>
+      <div class="card rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Domínio e https</h3><p>Configuro seu .com.br com cadeado de segurança.</p></div>
+      <div class="card rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Dentro da LGPD</h3><p>Política de privacidade, termos e aviso de cookies. O Pixel só liga depois do aceite.</p></div>
     </div>
   </div>
 </section>
 
-<section id="casos" style="background:#fff;border-block:1px solid var(--line)">
+<section id="casos">
   <div class="wrap">
-    <h2>Trabalhos</h2>
-    <p class="sub">Páginas no ar, rodando com anúncio de verdade.</p>
+    <p class="rot mono rv">Portfólio</p>
+    <h2 class="rv d1">Trabalhos</h2>
+    <p class="sub rv d2">Páginas no ar, rodando com anúncio de verdade.</p>
     <div class="casos">
-      <article class="caso">
+      <article class="card caso rv">
         <div class="shot"><img src="img/acheibarato-desk.jpg" alt="Página do Achei Barato" loading="lazy"></div>
         <div class="txt">
           <h3>Achei Barato · página de captação</h3>
           <p>Página para anúncio no Instagram e Facebook que leva a pessoa a seguir um canal de ofertas no WhatsApp. Leads a partir de R$ 2,81.</p>
-          <div class="chips"><span class="chip">Landing page</span><span class="chip">Pixel Meta</span><span class="chip">WhatsApp</span><span class="chip">Anúncio</span></div>
-          <a class="ver" href="https://acheibaratobr.com.br/" target="_blank" rel="noopener">Ver no ar →</a>
+          <div class="chips mono"><span class="chip">Landing page</span><span class="chip">Pixel Meta</span><span class="chip">WhatsApp</span><span class="chip">Anúncio</span></div>
+          <a class="ver" href="https://acheibaratobr.com.br/" target="_blank" rel="noopener">Ver no ar <span>→</span></a>
         </div>
       </article>
-      <article class="caso">
+      <article class="card caso rv d2">
         <div class="shot"><img src="img/acheibarato-concurso-desk.jpg" alt="Página do concurso Achei Barato" loading="lazy"></div>
         <div class="txt">
           <h3>Achei Barato · concurso cultural</h3>
           <p>Página de campanha com formulário de participação, regras e validação, ligada ao anúncio e ao canal do WhatsApp.</p>
-          <div class="chips"><span class="chip">Formulário</span><span class="chip">Campanha</span><span class="chip">Celular</span></div>
-          <a class="ver" href="https://acheibaratobr.com.br/concurso/" target="_blank" rel="noopener">Ver no ar →</a>
+          <div class="chips mono"><span class="chip">Formulário</span><span class="chip">Campanha</span><span class="chip">Celular</span></div>
+          <a class="ver" href="https://acheibaratobr.com.br/concurso/" target="_blank" rel="noopener">Ver no ar <span>→</span></a>
         </div>
       </article>
     </div>
@@ -194,10 +310,11 @@
 
 <section id="planos">
   <div class="wrap">
-    <h2>Pacotes com preço fechado</h2>
-    <p class="sub">Você sabe quanto vai pagar antes de começar. 50% para iniciar, 50% na entrega.</p>
+    <p class="rot mono rv">Investimento</p>
+    <h2 class="rv d1">Pacotes com preço fechado</h2>
+    <p class="sub rv d2">Você sabe quanto vai pagar antes de começar. 50% para iniciar, 50% na entrega.</p>
     <div class="planos">
-      <div class="plano">
+      <div class="card plano rv">
         <h3>Página de Captura</h3>
         <p class="para">Para quem vai anunciar um serviço ou produto.</p>
         <div class="preco">a partir de <b>R$ 497</b></div>
@@ -211,7 +328,8 @@
         </ul>
         <a class="btn btn-ghost js-wa" data-msg="Oi Caio! Quero saber da Página de Captura.">Quero esta</a>
       </div>
-      <div class="plano dest">
+      <div class="card plano dest rv d1">
+        <span class="selo mono">Mais pedido</span>
         <h3>Página + Anúncio</h3>
         <p class="para">Página pronta e campanha no ar, sem você mexer em nada.</p>
         <div class="preco">a partir de <b>R$ 1.497</b></div>
@@ -224,7 +342,7 @@
         </ul>
         <a class="btn btn-wa js-wa" data-msg="Oi Caio! Quero saber do pacote Página + Anúncio.">Quero esta</a>
       </div>
-      <div class="plano">
+      <div class="card plano rv d2">
         <h3>Site Completo</h3>
         <p class="para">Para a empresa que precisa de presença completa.</p>
         <div class="preco">a partir de <b>R$ 1.200</b></div>
@@ -239,60 +357,67 @@
         <a class="btn btn-ghost js-wa" data-msg="Oi Caio! Quero saber do Site Completo.">Quero esta</a>
       </div>
     </div>
-    <div class="plano" style="margin-top:18px">
-      <h3>Site com Agenda</h3>
-      <p class="para">Para estética, salão e clínica: a cliente vê os horários livres e marca sozinha.</p>
-      <div class="preco">a partir de <b>R$ 997</b></div>
-      <ul>
-        <li>Agenda online ligada ao seu Google Agenda</li>
-        <li>Confirmação e lembrete automáticos</li>
-        <li>Política de cancelamento e remarcação</li>
-        <li>Serviços com duração e preço, mapa e WhatsApp</li>
-      </ul>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
-        <a class="btn btn-ghost" href="modelos/estetica/" target="_blank" rel="noopener" style="margin:0">Ver modelo</a>
-        <a class="btn btn-wa js-wa" data-msg="Oi Caio! Quero saber do Site com Agenda." style="margin:0">Quero esta</a>
+    <div class="card plano agenda rv">
+      <div>
+        <h3>Site com Agenda</h3>
+        <p class="para">Para estética, salão e clínica: a cliente vê os horários livres e marca sozinha.</p>
+        <div class="preco" style="border:0;padding:0;margin:0 0 18px">a partir de <b>R$ 997</b></div>
+        <ul>
+          <li>Agenda online ligada ao seu Google Agenda</li>
+          <li>Confirmação e lembrete automáticos</li>
+          <li>Política de cancelamento e remarcação</li>
+          <li>Serviços com duração e preço, mapa e WhatsApp</li>
+        </ul>
+      </div>
+      <div class="acoes">
+        <a class="btn btn-ghost" href="modelos/estetica/" target="_blank" rel="noopener" style="justify-content:center">Ver modelo</a>
+        <a class="btn btn-wa js-wa" data-msg="Oi Caio! Quero saber do Site com Agenda." style="justify-content:center">Quero esta</a>
       </div>
     </div>
-    <p class="nota">Manutenção e hospedagem opcional a partir de R$ 59/mês: ajustes de texto, backup e site sempre no ar.</p>
+    <p class="nota rv">Manutenção e hospedagem opcional a partir de R$ 59/mês: ajustes de texto, backup e site sempre no ar.</p>
   </div>
 </section>
 
-<section id="como" style="background:#fff;border-block:1px solid var(--line)">
+<section id="como">
   <div class="wrap">
-    <h2>Como funciona</h2>
-    <p class="sub">Simples e rápido. Você acompanha tudo pelo WhatsApp.</p>
+    <p class="rot mono rv">Processo</p>
+    <h2 class="rv d1">Como funciona</h2>
+    <p class="sub rv d2">Simples e rápido. Você acompanha tudo pelo WhatsApp.</p>
     <div class="passos">
-      <div class="passo"><h3>Briefing</h3><p>Você preenche um formulário de 5 minutos com logo, cores e o que vende.</p></div>
-      <div class="passo"><h3>Rascunho</h3><p>Em até 2 dias te mando a primeira versão para aprovar.</p></div>
-      <div class="passo"><h3>Ajustes</h3><p>Duas rodadas de ajuste incluídas no preço.</p></div>
-      <div class="passo"><h3>No ar</h3><p>Publico no seu domínio, testo o Pixel e o WhatsApp e te entrego.</p></div>
+      <div class="passo rv"><div class="n mono">01</div><h3>Briefing</h3><p>Você preenche um formulário de 5 minutos com logo, cores e o que vende.</p></div>
+      <div class="passo rv d1"><div class="n mono">02</div><h3>Rascunho</h3><p>Em até 2 dias te mando a primeira versão para aprovar.</p></div>
+      <div class="passo rv d2"><div class="n mono">03</div><h3>Ajustes</h3><p>Duas rodadas de ajuste incluídas no preço.</p></div>
+      <div class="passo rv d3"><div class="n mono">04</div><h3>No ar</h3><p>Publico no seu domínio, testo o Pixel e o WhatsApp e te entrego.</p></div>
     </div>
-    <p style="margin-top:28px"><a class="btn btn-ghost" href="briefing.html">Já quer adiantar? Preencha o briefing →</a></p>
+    <p style="margin-top:44px" class="rv"><a class="btn btn-ghost" href="briefing.html">Já quer adiantar? Preencha o briefing →</a></p>
   </div>
 </section>
 
 <section id="duvidas">
-  <div class="wrap" style="max-width:760px">
-    <h2>Dúvidas</h2>
-    <p class="sub">O que mais me perguntam.</p>
-    <details><summary>Preciso ter domínio?</summary><p>Não. Se ainda não tiver, te ajudo a registrar o .com.br (cerca de R$ 40 por ano, pago direto no Registro.br, em seu nome).</p></details>
-    <details><summary>Eu consigo editar depois?</summary><p>Sim. Se você quer editar sozinho, faço em WordPress. Se prefere não mexer, a manutenção mensal cobre os ajustes.</p></details>
-    <details><summary>E se eu não gostar?</summary><p>Você aprova o rascunho antes de qualquer coisa ir ao ar, e tem duas rodadas de ajuste incluídas.</p></details>
-    <details><summary>Vocês garantem vendas?</summary><p>Ninguém sério garante venda. O que entrego é a página certa para anúncio, com tudo medido, para você saber o custo de cada contato.</p></details>
-    <details><summary>Como é o pagamento?</summary><p>50% para começar e 50% na entrega, por Pix. Em plataformas como Workana e 99Freelas, o pagamento segue as regras de lá.</p></details>
+  <div class="wrap" style="max-width:780px">
+    <p class="rot mono rv">FAQ</p>
+    <h2 class="rv d1">Dúvidas</h2>
+    <p class="sub rv d2">O que mais me perguntam.</p>
+    <div class="rv d2">
+      <details><summary>Preciso ter domínio?</summary><p>Não. Se ainda não tiver, te ajudo a registrar o .com.br (cerca de R$ 40 por ano, pago direto no Registro.br, em seu nome).</p></details>
+      <details><summary>Eu consigo editar depois?</summary><p>Sim. Se você quer editar sozinho, faço em WordPress. Se prefere não mexer, a manutenção mensal cobre os ajustes.</p></details>
+      <details><summary>E se eu não gostar?</summary><p>Você aprova o rascunho antes de qualquer coisa ir ao ar, e tem duas rodadas de ajuste incluídas.</p></details>
+      <details><summary>Vocês garantem vendas?</summary><p>Ninguém sério garante venda. O que entrego é a página certa para anúncio, com tudo medido, para você saber o custo de cada contato.</p></details>
+      <details><summary>Como é o pagamento?</summary><p>50% para começar e 50% na entrega, por Pix. Em plataformas como Workana e 99Freelas, o pagamento segue as regras de lá.</p></details>
+    </div>
   </div>
 </section>
 
 <div class="wrap">
-  <div class="final">
-    <h2>Vamos colocar sua página no ar?</h2>
+  <div class="final rv">
+    <p class="rot mono" style="justify-content:center">Próximo passo</p>
+    <h2>Vamos colocar sua página <span class="gtext">no ar?</span></h2>
     <p>Me conta o que você vende que eu te digo qual pacote faz sentido e em quanto tempo fica pronto.</p>
     <a class="btn btn-wa js-wa" data-msg="Oi Caio! Quero colocar minha página no ar.">Chamar no WhatsApp</a>
   </div>
 </div>
 
-<footer>Caio Morais · Sites e páginas para anunciar · Goiás, atendo todo o Brasil · <a href="mailto:caio.morais09@gmail.com" style="color:inherit">caio.morais09@gmail.com</a> · <a href="privacidade.html" style="color:inherit">Política de Privacidade</a></footer>
+<footer>Caio Morais · Sites e páginas para anunciar · Goiás, atendo todo o Brasil · <a href="mailto:caio.morais09@gmail.com">caio.morais09@gmail.com</a> · <a href="privacidade.html">Política de Privacidade</a></footer>
 
 <a class="wa-float js-wa" data-msg="Oi Caio! Vim pelo seu site." aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg></a>
 
@@ -303,6 +428,49 @@
     a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(a.dataset.msg || '');
     a.target = '_blank'; a.rel = 'noopener';
   });
+
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fino = matchMedia('(pointer: fine)').matches;
+
+  // Entrada ao rolar + contadores + passos acendendo
+  const conta = el => {
+    const alvo = +el.dataset.conta, dec = +(el.dataset.dec || 0), pre = el.dataset.pre || '', suf = el.dataset.suf || '';
+    const t0 = performance.now(), dur = 1400;
+    const passo = t => {
+      const p = Math.min(1, (t - t0) / dur), v = alvo * (1 - Math.pow(1 - p, 3));
+      el.textContent = pre + v.toFixed(dec).replace('.', ',') + suf;
+      if (p < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if (e.target.classList.contains('passo')) e.target.classList.add('on');
+    if (!calmo) e.target.querySelectorAll('[data-conta]').forEach(conta);
+    io.unobserve(e.target);
+  }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  if (fino && !calmo) {
+    // Luz que segue o mouse
+    const luz = document.getElementById('luz');
+    addEventListener('pointermove', e => { luz.style.left = e.clientX + 'px'; luz.style.top = e.clientY + 'px'; }, { passive: true });
+    // Brilho dentro dos cards
+    document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }));
+    // Mockup 3D inclinando com o mouse
+    const cena = document.getElementById('cena'), mock = cena.parentElement;
+    mock.addEventListener('pointermove', e => {
+      const r = mock.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      cena.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 10}deg)`;
+    });
+    mock.addEventListener('pointerleave', () => { cena.style.transform = 'rotateY(-8deg) rotateX(4deg)'; });
+    cena.style.transform = 'rotateY(-8deg) rotateX(4deg)';
+  }
 </script>
 </body>
 </html>
